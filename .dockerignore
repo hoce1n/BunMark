@@ -21,5 +21,7 @@ dist
 .idea
 *.log
 
-# Dashboard source (deployed separately to Vercel, not part of the container image)
-apps/dashboard
+# Dashboard source is deployed separately to Vercel.
+# Keep package.json because Bun workspace install needs it.
+apps/dashboard/**
+!apps/dashboard/package.json
