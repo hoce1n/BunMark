@@ -87,7 +87,7 @@ function buildHeavyJson(): string {
   // Estimate bytes per record from a small sample, then generate enough
   // records to reach the target (fixed seed keeps this deterministic).
   const sampleBytes =
-    Buffer.byteLength(JSON.stringify({ records: generateRecords(20) }), 'utf8') / 20;
+    new TextEncoder().encode(JSON.stringify({ records: generateRecords(20) })).byteLength / 20;
   const recordsNeeded = Math.ceil(HEAVY_JSON_TARGET_BYTES / sampleBytes) + 10;
 
   const document = {
